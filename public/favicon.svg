@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f3ecde"/>
+  <g transform="translate(8 10)">
+    <!-- ledger lines -->
+    <path d="M0 8 H48" stroke="#cdbf9f" stroke-width="1.2"/>
+    <path d="M0 20 H48" stroke="#cdbf9f" stroke-width="1.2"/>
+    <path d="M0 32 H48" stroke="#cdbf9f" stroke-width="1.2"/>
+    <path d="M0 44 H48" stroke="#cdbf9f" stroke-width="1.2"/>
+    <!-- moss dot + gold diamond as marks -->
+    <circle cx="9" cy="14" r="3" fill="#2f3a2a"/>
+    <rect x="20" y="11" width="6" height="6" transform="rotate(45 23 14)" fill="#a07a2c"/>
+    <circle cx="9" cy="26" r="3" fill="#2f3a2a"/>
+    <rect x="20" y="23" width="6" height="6" transform="rotate(45 23 26)" fill="#a07a2c"/>
+    <circle cx="9" cy="38" r="3" fill="#2f3a2a"/>
+  </g>
+</svg>

@@ -1,0 +1,147 @@
+/* ------------------------------------------------------------------
+   DIET JOURNAL — bright modern wellness UI
+   Aesthetic: airy white surfaces, soft shadows, vibrant accent icons.
+   ------------------------------------------------------------------ */
+:root {
+  /* Surfaces */
+  --bg:        #f6f7f9;        /* app background, very soft gray */
+  --surface:   #ffffff;        /* cards / sheets */
+  --surface-2: #f0f2f5;        /* inset / muted surfaces */
+  --border:    #e6e8ec;        /* card borders, hairline */
+  --border-2:  #eef0f3;        /* fainter divider */
+
+  /* Ink */
+  --ink:       #0f172a;        /* primary text — slate-900 */
+  --ink-soft:  #475569;        /* secondary — slate-600 */
+  --ink-faint: #94a3b8;        /* tertiary — slate-400 */
+
+  /* Brand: fresh green */
+  --green:     #16a34a;
+  --green-2:   #22c55e;
+  --green-bg:  #dcfce7;
+  --green-tint:#ecfdf5;
+
+  /* Accent icons */
+  --orange:    #f97316;
+  --orange-bg: #ffedd5;
+
+  --blue:      #2563eb;
+  --blue-bg:   #dbeafe;
+
+  --pink:      #ec4899;
+  --pink-bg:   #fce7f3;
+
+  --amber:     #f59e0b;
+  --amber-bg:  #fef3c7;
+
+  --red:       #ef4444;
+  --red-bg:    #fee2e2;
+
+  /* Type */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+                 0 8px 24px -16px rgba(15, 23, 42, 0.10);
+  --shadow-pop:  0 4px 12px rgba(15, 23, 42, 0.06),
+                 0 20px 40px -24px rgba(15, 23, 42, 0.18);
+
+  /* Radii */
+  --r-sm: 10px;
+  --r:    16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  /* Rhythm */
+  --gutter: 20px;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+::selection { background: var(--green); color: white; }
+
+/* Helpers */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Shell */
+#app {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+  padding-bottom: calc(var(--safe-bottom) + 24px);
+  position: relative;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+@media (min-width: 540px) {
+  #app {
+    box-shadow: 0 0 0 1px var(--border);
+  }
+}
+
+/* Stagger reveal */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  animation: rise-in 520ms cubic-bezier(.18,.65,.32,1) forwards;
+}
+.reveal.d-1 { animation-delay: 60ms; }
+.reveal.d-2 { animation-delay: 140ms; }
+.reveal.d-3 { animation-delay: 220ms; }
+</content>
