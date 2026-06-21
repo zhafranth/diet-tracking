@@ -96,7 +96,7 @@
 
 <style>
   .calendar {
-    padding: 12px var(--gutter) 18px;
+    padding: 12px calc(var(--gutter) + 8px) 18px;
   }
   .panel {
     background: var(--surface);

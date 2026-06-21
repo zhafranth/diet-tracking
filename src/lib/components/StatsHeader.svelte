@@ -1,5 +1,6 @@
 <script lang="ts">
   import { streak, latestWeight, startWeight, todayEntry } from '../store';
+  import { theme, toggleTheme } from '../theme';
 
   let today = new Date();
 
@@ -33,11 +34,23 @@
       <div class="kicker">Halo</div>
       <h1 class="greet">{greeting}<span class="dot">.</span></h1>
     </div>
-    <button class="avatar" aria-label="Profil">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="8" r="3.6"/>
-        <path d="M4 20c1.6-3.4 4.6-5 8-5s6.4 1.6 8 5"/>
-      </svg>
+    <button
+      class="theme-toggle"
+      onclick={toggleTheme}
+      aria-label={$theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+      aria-pressed={$theme === 'dark'}
+      title={$theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+    >
+      {#if $theme === 'dark'}
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      {:else}
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      {/if}
     </button>
   </div>
 
@@ -138,7 +151,7 @@
 
 <style>
   .stats {
-    padding: 22px var(--gutter) 8px;
+    padding: 22px calc(var(--gutter) + 8px) 8px;
   }
 
   .top {
@@ -165,7 +178,7 @@
   }
   .greet .dot { color: var(--green); }
 
-  .avatar {
+  .theme-toggle {
     width: 42px;
     height: 42px;
     border-radius: 14px;
@@ -177,9 +190,12 @@
     justify-content: center;
     flex: 0 0 auto;
     box-shadow: var(--shadow-card);
-    transition: transform 120ms ease;
+    transition: transform 120ms ease, background 200ms ease, color 200ms ease, border-color 200ms ease;
   }
-  .avatar:active { transform: scale(0.96); }
+  .theme-toggle:active { transform: scale(0.96); }
+  .theme-toggle:hover { color: var(--ink); }
+  :global([data-theme="dark"]) .theme-toggle { color: var(--amber); }
+  :global([data-theme="dark"]) .theme-toggle:hover { color: var(--amber); background: var(--amber-bg); }
 
   .cards {
     display: grid;

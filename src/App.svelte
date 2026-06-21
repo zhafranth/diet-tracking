@@ -25,7 +25,7 @@
 <style>
   main { display: block; }
   .footnote {
-    margin: 4px var(--gutter) 0;
+    margin: 4px calc(var(--gutter) + 8px) 0;
     padding: 12px 0 0;
     color: var(--ink-faint);
     font-size: 11px;
