@@ -1,6 +1,7 @@
 <script lang="ts">
   import StatsHeader from './lib/components/StatsHeader.svelte';
   import Calendar from './lib/components/Calendar.svelte';
+  import WeightChart from './lib/components/WeightChart.svelte';
   import DaySheet from './lib/components/DaySheet.svelte';
 
   let selected = $state<Date | null>(null);
@@ -16,6 +17,7 @@
 <main>
   <StatsHeader />
   <Calendar onSelectDay={openDay} />
+  <WeightChart />
 
   <p class="footnote">Tersimpan lokal · tanpa akun · bisa offline</p>
 </main>
